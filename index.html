@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newtonia — CHESSX.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<link href="logo.png" rel="icon">
+<style>
+:root{
+  --g-dark:#064e3b;
+  --g-mid:#047857;
+  --g-light:#a7f3d0;
+  --text:#ffffff;
+  --btn-dark:#065f46;
+  --btn-light:#34d399;
+  --card-bg:#111111;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Montserrat',sans-serif;
+  color:var(--text);
+  background:#000;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Aurora Background */
+body::before {
+  content:"";
+  position:fixed;
+  top:0; left:0;
+  width:200%; height:200%;
+  background:radial-gradient(circle at 20% 30%, rgba(52,211,153,0.3), transparent 60%),
+             radial-gradient(circle at 80% 70%, rgba(16,185,129,0.3), transparent 60%),
+             linear-gradient(135deg,#022c22,#000);
+  animation:moveBg 20s infinite alternate;
+  z-index:-2;
+}
+@keyframes moveBg {from {transform:translate(0,0);} to {transform:translate(-200px,-200px);}}
+
+canvas#particles{position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;}
+h1,h2,h3{font-family:'Playfair Display',serif;}
+a{text-decoration:none;color:inherit;}
+
+header{
+  position:sticky;
+  top:0;
+  background:rgba(0,0,0,0.7);
+  padding:1rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:10;
+}
+.brand{font-size:1.6rem;font-weight:900;color:var(--g-light);}
+nav a{margin-left:1rem;font-weight:600;color:var(--g-light);}
+nav a:hover{color:var(--btn-light);}
+
+section{padding:4rem 1.5rem;text-align:center;position:relative;}
+.title{font-size:3rem;background:linear-gradient(90deg,#ffffff,#bbf7d0);-webkit-background-clip:text;color:transparent;}
+.subtitle{max-width:700px;margin:1rem auto;color:#bbf7d0;}
+.btn{display:inline-block;margin-top:1rem;padding:.75rem 1.5rem;border-radius:12px;background:var(--btn-dark);color:white;font-weight:700;transition:.3s;}
+.btn:hover{background:var(--btn-light);color:#000;}
+
+.grid{display:grid;gap:1.2rem;}
+@media(min-width:768px){.grid-2{grid-template-columns:repeat(2,1fr);}.grid-3{grid-template-columns:repeat(3,1fr);}}
+
+.card{
+  background:var(--card-bg);
+  color:white;
+  padding:1.5rem;
+  border-radius:14px;
+  text-align:left;
+  border:1px solid rgba(255,255,255,0.2);
+  transition:.3s;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5);
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(0,255,200,0.5);
+}
+
+/* Chessboard */
+.board-wrap{display:flex;justify-content:center;align-items:flex-start;gap:2rem;flex-wrap:wrap;margin-top:2rem;}
+.board{display:grid;grid-template-columns:repeat(8,60px);grid-template-rows:repeat(8,60px);border:5px solid var(--g-dark);box-shadow:0 0 20px rgba(0,0,0,.7);}
+.square{width:60px;height:60px;display:flex;justify-content:center;align-items:center;font-size:38px;font-family:'Playfair Display',serif;}
+.light{background:var(--g-light);}
+.dark{background:var(--g-dark);}
+.piece-light{color:var(--g-light);text-shadow:0 0 6px var(--btn-light),0 0 12px var(--btn-light);}
+.piece-dark{color:var(--g-mid);text-shadow:0 0 6px #022c22,0 0 12px #022c22;}
+
+/* Fully Transparent Ultra-thin White Elegant Separator */
+.separator{
+   width:90%;
+   height:1px;               
+   margin:2rem auto;
+   background: rgba(255,255,255,0.15);  /* mostly transparent */
+   border-radius:1px; 
+   position: relative;
+   overflow: hidden;
+}
+
+.separator::after {
+   content:"";
+   position:absolute;
+   top:-1px;
+   left:0;
+   width:100%;
+   height:4px; 
+   background: radial-gradient(circle, rgba(255,255,255,0.05) 10%, transparent 10%) repeat-x;
+   background-size: 20px 4px;
+   transform: rotate(5deg);
+}
+
+footer{padding:1rem;background:rgba(0,0,0,0.6);text-align:center;color:#bbf7d0;margin-top:2rem;}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<header>
+  <div class="brand">Newtonia — CHESSX.</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#rules">Rules</a>
+    <a href="#board">Board</a>
+    <a href="#team">Team</a>
+    <a href="#buy">Buy</a>
+    <a href="#subs">Subscribe</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1 class="title">Where Science Meets Strategy</h1>
+  <p class="subtitle">CHESSX. is the revolutionary game blending Newton’s Laws of Motion with classic chess — making physics fun, visual, and unforgettable.</p>
+  <a href="#about" class="btn">Discover More</a>
+</section>
+
+<div class="separator"></div>
+
+<section id="about">
+  <h2>About Newtonia</h2>
+  <p class="subtitle">We are Team Newtonia — innovators who fused Newton’s Laws with chess to create an engaging educational board game. CHESSX. turns abstract physics into interactive strategy for students, teachers, and chess lovers.</p>
+</section>
+
+<div class="separator"></div>
+
+<section id="rules">
+  <h2>Rules of CHESSX.</h2>
+  <div class="board-wrap">
+    <div style="flex:1;">
+      <div class="grid grid-1">
+        <div class="card"><h3>Pawns</h3><p>Capture → both pawn & enemy removed (Newton’s 3rd Law).</p></div>
+        <div class="card"><h3>Knights</h3><p>Must repeat the same L-vector every alternate move (Newton’s 1st Law).</p></div>
+        <div class="card"><h3>Rooks</h3><p>Cannot move unless under threat or has stayed 2 turns stationary.</p></div>
+        <div class="card"><h3>Bishops</h3><p>After a capture, next move may pass through exactly one piece.</p></div>
+        <div class="card"><h3>Queens</h3><p>After capture, next move distance is reduced depending on captured piece value.</p></div>
+        <div class="card"><h3>Kings</h3><p>Move normally, unchanged.</p></div>
+      </div>
+    </div>
+    <div class="board" id="chessboard"></div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<section id="team">
+  <h2>Meet the Team</h2>
+  <div class="grid grid-3" style="margin-top:2rem;">
+    <div class="card">Ikshit Sinha<br><span style="color:#bbf7d0">Leader</span></div>
+    <div class="card">Adwita Gupta</div>
+    <div class="card">Shailja Sharma</div>
+    <div class="card">Rishit Goyal</div>
+    <div class="card">Aanya Pathak</div>
+<div class="card">Siddhant Saxena</div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<section id="buy">
+  <h2>Get CHESSX.</h2>
+  <div class="card" style="max-width:400px;margin:2rem auto;text-align:center;">
+    <p><s>₹900</s></p>
+    <p style="font-size:1.8rem;color:var(--btn-light)">Now: ₹630</p>
+    <p style="color:#bbf7d0">You save ₹270 (30%).</p>
+    <a href="soldout.html" target="_blank" class="btn">Buy Now</a>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<section id="subs">
+  <h2>Buy Premium Subscription</h2>
+  <div class="card" style="max-width:400px;margin:2rem auto;text-align:center;">
+    <p style="font-size:1.8rem;color:var(--btn-light)">₹199/Month</p>
+    <p style="color:#bbf7d0">Get 7 days free trial !!!</p>
+    <a href="subs.html" target="_blank" class="btn">Buy Now</a>
+  </div>
+</section>
+
+<footer>
+  Contact: chessx.pbl@gmail.com • +91 123456789 • @/_.chessx<br>
+  © 2025 Newtonia — CHESSX.
+</footer>
+
+<script>
+// ===== Chessboard =====
+const board=document.getElementById("chessboard");
+const pieces={W:["♖","♘","♗","♕","♔","♗","♘","♖"],B:["♜","♞","♝","♛","♚","♝","♞","♜"]};
+for(let r=0;r<8;r++){
+  for(let c=0;c<8;c++){
+    const sq=document.createElement("div");
+    sq.className="square "+((r+c)%2==0?"light":"dark");
+    if(r===0){sq.innerHTML=`<span class="piece-dark">${pieces.B[c]}</span>`;}
+    if(r===1){sq.innerHTML=`<span class="piece-dark">♟</span>`;}
+    if(r===6){sq.innerHTML=`<span class="piece-light">♙</span>`;}
+    if(r===7){sq.innerHTML=`<span class="piece-light">${pieces.W[c]}</span>`;}
+    board.appendChild(sq);
+  }
+}
+
+// ===== Particle background =====
+const canvas=document.getElementById("particles"),ctx=canvas.getContext("2d");
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+window.addEventListener("resize",resize);resize();
+for(let i=0;i<60;i++){
+  particles.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+1,dx:(Math.random()-0.5)*0.3,dy:(Math.random()-0.5)*0.3});
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="rgba(52,211,153,0.8)";
+  particles.forEach(p=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    p.x+=p.dx;p.y+=p.dy;
+    if(p.x<0||p.x>W) p.dx*=-1;
+    if(p.y<0||p.y>H) p.dy*=-1;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
